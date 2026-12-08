@@ -2,6 +2,8 @@
 
 API REST de tarefas em Python (FastAPI). Projeto-base da disciplina **DevOps Tools** (ADS · UNIPAR · 2026).
 
+Neste projeto aplico práticas de DevOps, como versionamento com Git, testes automatizados, integração contínua e entrega contínua.
+
 > Este repositório começa **sem nenhuma automação**. A cada semana, sua dupla adiciona uma camada DevOps:
 > versionamento → colaboração → CI → containers e deploy → infraestrutura como código → monitoramento.
 
@@ -57,5 +59,8 @@ requirements.txt     # dependências com versões fixas
 
 ## Integrantes
 
-- Nome 1 (@usuario-github)
-- Nome 2 (@usuario-github)
+- Pedro (@Pedrokayser)
+
+## Histórico do Git
+
+![git log --graph --oneline](docs/git-log.png)
