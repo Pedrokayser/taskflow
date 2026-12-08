@@ -1,4 +1,4 @@
-# TaskFlow
+﻿# TaskFlow
 
 API REST de tarefas em Python (FastAPI). Projeto-base da disciplina **DevOps Tools** (ADS · UNIPAR · 2026).
 
@@ -12,6 +12,7 @@ Neste projeto aplico práticas de DevOps, como versionamento com Git, testes aut
 | Método | Rota | O que faz |
 | --- | --- | --- |
 | GET | `/tasks` | Lista todas as tarefas |
+| GET | `/tasks/{id}` | Busca uma tarefa pelo id |
 | POST | `/tasks` | Cria uma tarefa (`{"title": "...", "done": false}`) |
 | PUT | `/tasks/{id}` | Atualiza uma tarefa |
 | DELETE | `/tasks/{id}` | Remove uma tarefa |

@@ -62,3 +62,10 @@ def delete_task(task_id: int) -> Response:
     if _tasks.pop(task_id, None) is None:
         raise HTTPException(status_code=404, detail="Tarefa não encontrada")
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@app.get("/tasks/{task_id}", response_model=Task)
+def get_task(task_id: int) -> Task:
+    if task_id not in _tasks:
+        raise HTTPException(status_code=404, detail="Tarefa não encontrada")
+    return _tasks[task_id]
