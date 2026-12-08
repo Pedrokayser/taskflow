@@ -66,3 +66,9 @@ requirements.txt     # dependências com versões fixas
 ## Histórico do Git
 
 ![git log --graph --oneline](docs/git-log.png)
+
+## Pull Requests
+
+- [#2 Template de PR](https://github.com/Pedrokayser/taskflow/pull/2)
+- [#3 Busca por id](https://github.com/Pedrokayser/taskflow/pull/3)
+- [#4 Filtro por status](https://github.com/Pedrokayser/taskflow/pull/4)
