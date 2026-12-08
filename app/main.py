@@ -35,8 +35,11 @@ def reset_db() -> None:
 
 
 @app.get("/tasks", response_model=list[Task])
-def list_tasks() -> list[Task]:
-    return list(_tasks.values())
+def list_tasks(done: bool | None = None) -> list[Task]:
+    tarefas = list(_tasks.values())
+    if done is not None:
+        tarefas = [t for t in tarefas if t.done == done]
+    return tarefas
 
 
 @app.post("/tasks", response_model=Task, status_code=status.HTTP_201_CREATED)
