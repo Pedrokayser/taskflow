@@ -85,3 +85,12 @@ Todo push e todo PR para a main rodam o workflow `.github/workflows/ci.yml`: lin
 
 ### Depois da correção
 ![CI verde](docs/img/ci-verde.png)
+
+### GitHub Actions × Jenkins
+
+| Critério | GitHub Actions | Jenkins |
+| --- | --- | --- |
+| Tempo de configuração | Um arquivo YAML no próprio repositório (usado neste projeto) | Segundo a aula: instalar o servidor, plugins e criar o job (laboratório não executado por mim) |
+| Onde roda | Runners do GitHub, sem servidor próprio | Servidor próprio (self-hosted) |
+| Quem mantém | O GitHub | Quem instala: atualizações e segurança ficam com a equipe |
+| Legibilidade | YAML em .github/workflows/ci.yml | Jenkinsfile em Groovy |
