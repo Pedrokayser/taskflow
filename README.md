@@ -1,5 +1,7 @@
 ﻿# TaskFlow
 
+![CI](https://github.com/Pedrokayser/taskflow/actions/workflows/ci.yml/badge.svg)
+
 API REST de tarefas em Python (FastAPI). Projeto-base da disciplina **DevOps Tools** (ADS · UNIPAR · 2026).
 
 Neste projeto aplico práticas de DevOps, como versionamento com Git, testes automatizados, integração contínua e entrega contínua.
@@ -72,3 +74,23 @@ requirements.txt     # dependências com versões fixas
 - [#2 Template de PR](https://github.com/Pedrokayser/taskflow/pull/2)
 - [#3 Busca por id](https://github.com/Pedrokayser/taskflow/pull/3)
 - [#4 Filtro por status](https://github.com/Pedrokayser/taskflow/pull/4)
+
+## Integração contínua
+
+Todo push e todo PR para a main rodam o workflow `.github/workflows/ci.yml`: lint com ruff e testes com cobertura mínima de 70%. O check `testes` é obrigatório para fazer merge na main.
+
+### PR bloqueado por teste quebrado
+![PR bloqueado](docs/img/ci-bloqueado.png)
+![Log do erro](docs/img/ci-log.png)
+
+### Depois da correção
+![CI verde](docs/img/ci-verde.png)
+
+### GitHub Actions × Jenkins
+
+| Critério | GitHub Actions | Jenkins |
+| --- | --- | --- |
+| Tempo de configuração | Um arquivo YAML no próprio repositório (usado neste projeto) | Segundo a aula: instalar o servidor, plugins e criar o job (laboratório não executado por mim) |
+| Onde roda | Runners do GitHub, sem servidor próprio | Servidor próprio (self-hosted) |
+| Quem mantém | O GitHub | Quem instala: atualizações e segurança ficam com a equipe |
+| Legibilidade | YAML em .github/workflows/ci.yml | Jenkinsfile em Groovy |
