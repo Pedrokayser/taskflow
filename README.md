@@ -94,3 +94,12 @@ Todo push e todo PR para a main rodam o workflow `.github/workflows/ci.yml`: lin
 | Onde roda | Runners do GitHub, sem servidor próprio | Servidor próprio (self-hosted) |
 | Quem mantém | O GitHub | Quem instala: atualizações e segurança ficam com a equipe |
 | Legibilidade | YAML em .github/workflows/ci.yml | Jenkinsfile em Groovy |
+
+## Como rodar com Docker
+
+    docker build -t taskflow .
+    docker run -d -p 8000:8000 taskflow
+
+Acesse http://localhost:8000/docs
+
+Imagem publicada a cada versão: `ghcr.io/pedrokayser/taskflow:v0.4`
