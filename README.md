@@ -103,3 +103,21 @@ Todo push e todo PR para a main rodam o workflow `.github/workflows/ci.yml`: lin
 Acesse http://localhost:8000/docs
 
 Imagem publicada a cada versão: `ghcr.io/pedrokayser/taskflow:v0.4`
+
+## Kubernetes
+
+Manifestos em `k8s/`: Deployment com 3 réplicas, rolling update sem indisponibilidade e readinessProbe, e Service NodePort.
+
+    kubectl apply -f k8s/
+    kubectl get pods
+
+### 3 Pods rodando
+![Pods](docs/img/k8s-pods.png)
+
+### Versão quebrada: o Pod novo não sobe, os antigos seguem no ar
+![Pod com erro](docs/img/k8s-erro.png)
+
+### Rollback
+![Rollback](docs/img/k8s-undo.png)
+
+Troquei a imagem por uma versão que não existe (v9.9). O Pod novo ficou em ErrImagePull, mas os 3 Pods antigos continuaram Running, então a API não saiu do ar. O `kubectl rollout undo` voltou o Deployment à versão anterior.
